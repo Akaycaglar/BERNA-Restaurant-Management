@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BERNA | Restaurant Management</title>
+<style>
+:root{--bg:#f3efe8;--panel:#fffdf9;--ink:#292018;--muted:#7b7065;--copper:#a85d32;--line:#e5dbce;--green:#47765b;--red:#a94c3d;--amber:#b17a2d;--dark:#211b16}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:var(--dark);color:#f6efe5;padding:28px 18px;display:flex;flex-direction:column;z-index:4}.brand{font: bold 27px Georgia,serif;letter-spacing:6px;text-align:center}.brand small{display:block;font:9px Arial,sans-serif;letter-spacing:2px;color:#c58a63;margin-top:7px}.side-label{font-size:9px;letter-spacing:2px;color:#a99b8d;margin:42px 12px 12px}.nav button{width:100%;text-align:left;background:none;border:0;color:#d8cfc4;padding:13px 14px;border-radius:8px;margin:3px 0;font-size:13px}.nav button.active,.nav button:hover{background:#443328;color:#fff}.sidebar-foot{margin-top:auto;font-size:11px;color:#a99b8d;line-height:1.8;padding:12px}.main{margin-left:245px;padding:30px 36px;max-width:1600px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--copper)}h1{font:normal 34px Georgia,serif;margin:8px 0}.sub{font-size:13px;color:var(--muted)}.date{font-size:12px;color:var(--muted);text-align:right}.user{display:inline-flex;align-items:center;gap:9px;background:var(--panel);padding:10px 13px;border:1px solid var(--line);border-radius:30px;margin-top:8px;font-size:12px}.avatar{width:27px;height:27px;border-radius:50%;background:#ead9c9;color:#79401f;display:grid;place-items:center;font-weight:bold}.view{display:none}.view.active{display:block}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:24px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:19px}.card-label{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted)}.card-value{font:30px Georgia,serif;margin:12px 0 5px}.card-note{font-size:11px;color:var(--muted)}.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.panel h2{font:normal 21px Georgia,serif;margin:0}.small{font-size:11px;color:var(--muted)}.btn{border:0;background:var(--copper);color:white;padding:10px 14px;border-radius:7px;font-size:12px}.btn:hover{filter:brightness(.93)}.btn.secondary{background:#eee5da;color:#503d2e}.btn.danger{background:#f5e4df;color:#9a4033}.tables{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}.table-card{border:1px solid var(--line);background:#faf7f1;border-radius:10px;padding:14px 10px;text-align:left;min-height:105px;transition:.15s}.table-card:hover{transform:translateY(-2px);border-color:var(--copper)}.table-card.occupied{background:#f8e9e3;border-color:#e6c3b8}.table-card.reserved{background:#f8f0df;border-color:#e8d5a9}.table-no{font:20px Georgia,serif}.table-status{font-size:10px;margin-top:8px;color:var(--green)}.occupied .table-status{color:var(--red)}.reserved .table-status{color:var(--amber)}.table-seats{font-size:10px;color:var(--muted);margin-top:4px}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:16px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--green)}.dot.red{background:var(--red)}.dot.amber{background:var(--amber)}.activity{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.activity:last-child{border:0}.activity strong{display:block;margin-bottom:4px}.activity time{margin-left:auto;color:var(--muted);white-space:nowrap;font-size:10px}.section-title{font:normal 28px Georgia,serif;margin:0 0 6px}.toolbar{display:flex;justify-content:space-between;align-items:center;margin:20px 0;gap:12px;flex-wrap:wrap}.toolbar input,.toolbar select,.field input,.field select,.field textarea{border:1px solid var(--line);background:#fffdf9;border-radius:7px;padding:10px 12px;color:var(--ink);font-size:12px}.toolbar input{min-width:210px}.table-wrap{overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:600px}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:12px}th{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);background:#faf7f1}tr:last-child td{border-bottom:0}.pill{padding:5px 8px;border-radius:20px;font-size:10px;background:#e8f0e9;color:#42664d}.pill.red{background:#f6e5e1;color:#9b493d}.pill.amber{background:#f7f0df;color:#95691f}.menu-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.menu-item{padding:15px;border:1px solid var(--line);border-radius:9px;background:#faf7f1}.menu-item strong{display:block;font:16px Georgia,serif;margin-bottom:7px}.menu-item span{font-size:11px;color:var(--copper)}.menu-item button{float:right}.staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.staff-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:17px}.staff-card strong{font:18px Georgia,serif}.staff-card p{font-size:11px;color:var(--muted);margin:7px 0}.bar-row{display:grid;grid-template-columns:110px 1fr 45px;gap:10px;align-items:center;margin:15px 0;font-size:11px}.bar{height:9px;background:#eee7dd;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--copper);border-radius:10px}.modal{display:none;position:fixed;inset:0;background:#17120ecc;z-index:20;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-box{background:var(--panel);border-radius:13px;padding:24px;width:min(560px,100%);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{font:normal 24px Georgia,serif;margin:0}.x{border:0;background:none;font-size:23px;color:var(--muted)}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}.order-line{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.order-line input{width:55px;padding:6px;border:1px solid var(--line);border-radius:5px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.empty{padding:30px;text-align:center;color:var(--muted);font-size:12px}.notice{background:#f6efe3;border:1px solid #ead7bd;padding:12px 14px;border-radius:8px;color:#725535;font-size:11px;line-height:1.6;margin-bottom:17px}
+@media(max-width:1050px){.sidebar{width:200px}.main{margin-left:200px;padding:25px}.cards{grid-template-columns:repeat(2,1fr)}.tables{grid-template-columns:repeat(4,1fr)}.menu-list{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.sidebar{position:static;width:auto;padding:15px}.brand{text-align:left}.sidebar .side-label,.sidebar-foot{display:none}.nav{display:flex;overflow:auto;margin-top:15px}.nav button{white-space:nowrap;width:auto;padding:10px}.main{margin:0;padding:18px}.top{align-items:flex-start}.top .date{display:none}.cards{grid-template-columns:repeat(2,1fr);gap:9px}.card{padding:14px}.card-value{font-size:24px}.layout{grid-template-columns:1fr}.tables{grid-template-columns:repeat(2,1fr)}.menu-list,.staff-grid{grid-template-columns:1fr}.section-title{font-size:25px}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">BERNA<small>RESTAURANT MANAGEMENT</small></div>
+  <div class="side-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-view="dashboard">▦ &nbsp; Dashboard</button>
+    <button data-view="tables">▤ &nbsp; Table Management</button>
+    <button data-view="orders">☷ &nbsp; Orders</button>
+    <button data-view="menu">♨ &nbsp; Menu & Pricing</button>
+    <button data-view="staff">♙ &nbsp; Employees</button>
+    <button data-view="reports">▥ &nbsp; Statistics & Reports</button>
+  </nav>
+  <div class="sidebar-foot">BERNA · Antalya, Türkiye<br>Academic demonstration system<br>Version 1.0</div>
+</aside>
+<main class="main">
+  <div class="top"><div><div class="eyebrow">Modern Anatolian Kitchen</div><h1 id="pageTitle">Dashboard</h1><div class="sub" id="pageSub">A live overview of today's restaurant service.</div></div><div class="date"><div id="today"></div><div class="user"><span class="avatar">M</span> Manager</div></div></div>
+
+  <section class="view active" id="dashboard">
+    <div class="cards">
+      <div class="card"><div class="card-label">Today's revenue</div><div class="card-value" id="revenue">₺0</div><div class="card-note">From completed payments</div></div>
+      <div class="card"><div class="card-label">Active orders</div><div class="card-value" id="activeOrders">0</div><div class="card-note">Currently open orders</div></div>
+      <div class="card"><div class="card-label">Occupied tables</div><div class="card-value" id="occupiedTables">0 / 10</div><div class="card-note">Live table occupancy</div></div>
+      <div class="card"><div class="card-label">Average table turnover</div><div class="card-value" id="turnover">0.0×</div><div class="card-note">Completed seatings today</div></div>
+    </div>
+    <div class="layout">
+      <div class="panel"><div class="panel-head"><h2>Live table plan</h2><button class="btn" onclick="openOrder()">+ New order</button></div><div class="tables" id="dashTables"></div><div class="legend"><span><i class="dot"></i> Available</span><span><i class="dot red"></i> Occupied</span><span><i class="dot amber"></i> Reserved</span></div></div>
+      <div class="panel"><div class="panel-head"><h2>Recent activity</h2><span class="small">Today</span></div><div id="activity"></div></div>
+    </div>
+    <div class="notice">Demonstration data is stored in this browser using local storage. Use the table cards to open a table, add items, complete payment or free the table.</div>
+  </section>
+
+  <section class="view" id="tables">
+    <div class="panel"><div class="panel-head"><h2>Table management</h2><button class="btn" onclick="openOrder()">+ Create order</button></div><p class="small">Select a table to view its status or start a new order. BERNA has 10 tables and a total seating capacity of 40 guests.</p><div class="tables" id="allTables"></div><div class="legend"><span><i class="dot"></i> Available</span><span><i class="dot red"></i> Occupied</span><span><i class="dot amber"></i> Reserved</span></div></div>
+  </section>
+
+  <section class="view" id="orders">
+    <div class="toolbar"><div><h2 class="section-title">Orders</h2><span class="small">Manage current and completed restaurant orders.</span></div><button class="btn" onclick="openOrder()">+ New order</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Order</th><th>Table</th><th>Guests</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody id="ordersBody"></tbody></table></div>
+  </section>
+
+  <section class="view" id="menu">
+    <div class="toolbar"><div><h2 class="section-title">Menu & Pricing</h2><span class="small">Current menu items and selling prices (TRY).</span></div></div>
+    <div class="menu-list" id="menuList"></div>
+  </section>
+
+  <section class="view" id="staff">
+    <div class="toolbar"><div><h2 class="section-title">Employees</h2><span class="small">Service team and assigned roles.</span></div><button class="btn" onclick="addStaff()">+ Add employee</button></div>
+    <div class="staff-grid" id="staffGrid"></div>
+  </section>
+
+  <section class="view" id="reports">
+    <div class="cards">
+      <div class="card"><div class="card-label">Total orders</div><div class="card-value" id="totalOrders">0</div><div class="card-note">All recorded orders</div></div>
+      <div class="card"><div class="card-label">Completed orders</div><div class="card-value" id="completedOrders">0</div><div class="card-note">Paid and closed</div></div>
+      <div class="card"><div class="card-label">Average order value</div><div class="card-value" id="averageOrder">₺0</div><div class="card-note">Completed orders</div></div>
+      <div class="card"><div class="card-label">Table capacity</div><div class="card-value">40</div><div class="card-note">Guests across 10 tables</div></div>
+    </div>
+    <div class="layout"><div class="panel"><h2>Table turnover</h2><p class="small">Completed seatings per table during this browser session.</p><div id="turnoverBars"></div></div><div class="panel"><h2>Service summary</h2><div id="summary" class="small" style="line-height:2.2;margin-top:15px"></div></div></div>
+  </section>
+</main>
+
+<div class="modal" id="orderModal"><div class="modal-box"><div class="modal-head"><h2 id="modalTitle">Create new order</h2><button class="x" onclick="closeModal()">×</button></div>
+  <div class="field"><label for="tableSelect">Select table</label><select id="tableSelect"></select></div>
+  <div class="field"><label for="guestCount">Number of guests</label><input id="guestCount" type="number" min="1" max="6" value="2"></div>
+  <div class="small" style="margin:16px 0 8px">Select menu items and quantities</div><div id="orderItems"></div>
+  <div class="order-line"><strong>Order total</strong><strong id="orderTotal">₺0</strong></div>
+  <div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn" onclick="saveOrder()">Save order</button></div>
+</div></div>
+
+<script>
+const menu=[
+{name:"Smoked Eggplant & Strained Yogurt",price:450,category:"Starter"},
+{name:"Anatolian Mezze Selection",price:550,category:"Starter"},
+{name:"Crispy Anatolian Cheese Rolls",price:390,category:"Starter"},
+{name:"Beetroot & Goat Cheese Salad",price:480,category:"Starter"},
+{name:"Slow-Cooked Lamb Shank",price:1350,category:"Main"},
+{name:"Anatolian Beef Steak",price:1550,category:"Main"},
+{name:"Fire-Roasted Chicken",price:990,category:"Main"},
+{name:"Traditional Anatolian Manti",price:850,category:"Main"},
+{name:"Wood-Fired Vegetable & Grain Bowl",price:750,category:"Main"},
+{name:"Modern Künefe",price:490,category:"Dessert"},
+{name:"Pistachio Milk Pudding",price:420,category:"Dessert"},
+{name:"Tahini Chocolate Mousse",price:480,category:"Dessert"},
+{name:"Homemade Pomegranate Lemonade",price:250,category:"Beverage"},
+{name:"Traditional Turkish Ayran",price:160,category:"Beverage"},
+{name:"Turkish Tea",price:120,category:"Beverage"},
+{name:"Seasonal Fruit Drink",price:220,category:"Beverage"}];
+const staffDefault=[["Deniz Arslan","Founder & Head Chef"],["Ece Yılmaz","Sous Chef"],["Mert Kaya","Line Cook"],["Selin Demir","Pastry Chef"],["Can Aydın","Restaurant Manager"],["Ada Şahin","Head Waiter"],["Emre Çelik","Waiter"],["Elif Koç","Waiter"],["Bora Aslan","Host"],["Duru Aksoy","Dishwasher"]];
+const tablesDefault=Array.from({length:10},(_,i)=>({id:i+1,seats:[4,4,4,4,4,4,2,2,6,6][i],status:"Available",orderId:null,turnovers:0}));
+let data=loadData(),activityLog=data.activity||[];
+function loadData(){try{const d=JSON.parse(localStorage.getItem("bernaManagement"));if(d&&d.tables&&d.orders&&d.staff)return d}catch(e){}return{tables:tablesDefault,orders:[],staff:staffDefault.map((x,i)=>({id:i+1,name:x[0],role:x[1]})),nextOrder:1001,activity:[]}}
+function persist(){data.activity=activityLog.slice(0,12);localStorage.setItem("bernaManagement",JSON.stringify(data))}
+function money(n){return "₺"+Number(n).toLocaleString("tr-TR")}
+function log(msg){activityLog.unshift({msg,time:new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})});activityLog=activityLog.slice(0,12);persist()}
+function activeOrderForTable(id){return data.orders.find(o=>o.tableId===id&&o.status==="Open")}
+function renderTables(target){document.getElementById(target).innerHTML=data.tables.map(t=>`<button class="table-card ${t.status.toLowerCase()}" onclick="tableAction(${t.id})"><div class="table-no">Table ${String(t.id).padStart(2,"0")}</div><div class="table-status">${t.status}</div><div class="table-seats">${t.seats} seats${activeOrderForTable(t.id)?" · "+money(activeOrderForTable(t.id).total):""}</div></button>`).join("")}
+function render(){renderTables("dashTables");renderTables("allTables");renderOrders();renderMenu();renderStaff();renderStats();document.getElementById("activity").innerHTML=activityLog.length?activityLog.map(a=>`<div class="activity"><span>•</span><div><strong>${escapeHtml(a.msg)}</strong><span class="small">Restaurant service update</span></div><time>${a.time}</time></div>`).join(""):'<div class="empty">No activity yet. Create an order to get started.</div>'}
+function renderOrders(){let rows=data.orders.slice().reverse().map(o=>`<tr><td>#${o.id}</td><td>Table ${o.tableId}</td><td>${o.guests}</td><td>${o.items.reduce((s,x)=>s+x.qty,0)} items</td><td>${money(o.total)}</td><td><span class="pill ${o.status==="Open"?"amber":""}">${o.status}</span></td><td>${o.status==="Open"?`<button class="btn" onclick="completeOrder(${o.id})">Complete payment</button> <button class="btn secondary" onclick="editOrder(${o.id})">Edit</button>`:"—"}</td></tr>`).join("");document.getElementById("ordersBody").innerHTML=rows||'<tr><td colspan="7" class="empty">No orders have been created yet.</td></tr>'}
+function renderMenu(){document.getElementById("menuList").innerHTML=menu.map((m,i)=>`<div class="menu-item"><button class="btn secondary" onclick="changePrice(${i})">Edit price</button><strong>${m.name}</strong><span>${m.category} · ${money(m.price)}</span></div>`).join("")}
+function renderStaff(){document.getElementById("staffGrid").innerHTML=data.staff.map(s=>`<div class="staff-card"><strong>${escapeHtml(s.name)}</strong><p>${escapeHtml(s.role)}</p><span class="pill">Employee #${s.id}</span></div>`).join("")}
+function renderStats(){let open=data.orders.filter(o=>o.status==="Open"),paid=data.orders.filter(o=>o.status==="Paid"),revenue=paid.reduce((s,o)=>s+o.total,0),occupied=data.tables.filter(t=>t.status==="Occupied").length;document.getElementById("revenue").textContent=money(revenue);document.getElementById("activeOrders").textContent=open.length;document.getElementById("occupiedTables").textContent=occupied+" / 10";document.getElementById("turnover").textContent=(data.tables.reduce((s,t)=>s+t.turnovers,0)/10).toFixed(1)+"×";document.getElementById("totalOrders").textContent=data.orders.length;document.getElementById("completedOrders").textContent=paid.length;document.getElementById("averageOrder").textContent=money(paid.length?Math.round(revenue/paid.length):0);document.getElementById("turnoverBars").innerHTML=data.tables.map(t=>`<div class="bar-row"><span>Table ${String(t.id).padStart(2,"0")}</span><div class="bar"><i style="width:${Math.min(100,t.turnovers*25)}%"></i></div><b>${t.turnovers}</b></div>`).join("");document.getElementById("summary").innerHTML=`<div>Available tables: <b>${10-occupied}</b></div><div>Occupied tables: <b>${occupied}</b></div><div>Team members: <b>${data.staff.length}</b></div><div>Guest capacity: <b>40 seats</b></div><div>Paid revenue: <b>${money(revenue)}</b></div><div>Open orders: <b>${open.length}</b></div>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const titles={dashboard:["Dashboard","A live overview of today's restaurant service."],tables:["Table Management","Monitor seating, availability and occupied tables."],orders:["Orders","Create, update and complete guest orders."],menu:["Menu & Pricing","Review the restaurant's menu and selling prices."],staff:["Employees","Manage the BERNA service team."],reports:["Statistics & Reports","Review revenue, orders and table turnover."]};
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.view).classList.add("active");document.getElementById("pageTitle").textContent=titles[b.dataset.view][0];document.getElementById("pageSub").textContent=titles[b.dataset.view][1];render()}));
+function tableAction(id){let t=data.tables.find(x=>x.id===id);if(t.status==="Occupied"){let o=activeOrderForTable(id);if(o){if(confirm(`Table ${id} has an open order of ${money(o.total)}. Complete payment now?`))completeOrder(o.id)}else alert("This table is occupied.")}else openOrder(id)}
+function openOrder(tableId=null){document.getElementById("modalTitle").textContent="Create new order";let sel=document.getElementById("tableSelect");sel.innerHTML=data.tables.filter(t=>t.status==="Available").map(t=>`<option value="${t.id}">Table ${t.id} · ${t.seats} seats</option>`).join("");if(tableId)sel.value=tableId;if(!sel.options.length){alert("All tables are currently occupied or reserved.");return}document.getElementById("guestCount").value=2;document.getElementById("orderItems").innerHTML=menu.map((m,i)=>`<div class="order-line"><span>${m.name}<br><small class="small">${money(m.price)}</small></span><input type="number" min="0" max="20" value="0" data-item="${i}" onchange="updateTotal()"></div>`).join("");updateTotal();document.getElementById("orderModal").classList.add("show")}
+function closeModal(){document.getElementById("orderModal").classList.remove("show")}
+function updateTotal(){let total=0;document.querySelectorAll("[data-item]").forEach(input=>total+=menu[+input.dataset.item].price*Math.max(0,+input.value||0));document.getElementById("orderTotal").textContent=money(total)}
+function saveOrder(){let tableId=+document.getElementById("tableSelect").value,table=data.tables.find(t=>t.id===tableId),guests=+document.getElementById("guestCount").value;if(!table||table.status!=="Available"){alert("Please select an available table.");return}if(guests<1||guests>table.seats){alert(`Please enter between 1 and ${table.seats} guests for this table.`);return}let items=[];document.querySelectorAll("[data-item]").forEach(input=>{let qty=Math.max(0,+input.value||0);if(qty)items.push({name:menu[+input.dataset.item].name,qty,price:menu[+input.dataset.item].price})});if(!items.length){alert("Please add at least one menu item.");return}let total=items.reduce((s,x)=>s+x.qty*x.price,0),order={id:data.nextOrder++,tableId,guests,items,total,status:"Open",created:new Date().toISOString()};data.orders.push(order);table.status="Occupied";table.orderId=order.id;log(`Order #${order.id} opened at Table ${tableId}`);persist();closeModal();render()}
+function completeOrder(id){let o=data.orders.find(x=>x.id===id);if(!o||o.status!=="Open")return;if(!confirm(`Confirm payment of ${money(o.total)} for order #${id}?`))return;o.status="Paid";let t=data.tables.find(x=>x.id===o.tableId);if(t){t.status="Available";t.orderId=null;t.turnovers++}log(`Payment completed for order #${id} · ${money(o.total)} · Table ${o.tableId} freed`);persist();render()}
+function editOrder(id){let o=data.orders.find(x=>x.id===id);if(!o)return;let choice=prompt("Enter new total amount in TRY:",o.total);if(choice===null)return;let n=Number(choice);if(!Number.isFinite(n)||n<=0){alert("Enter a valid positive amount.");return}o.total=Math.round(n);log(`Order #${id} total updated to ${money(o.total)}`);persist();render()}
+function changePrice(i){let n=prompt("New selling price in TRY:",menu[i].price);if(n===null)return;n=Number(n);if(!Number.isFinite(n)||n<=0){alert("Enter a valid price.");return}menu[i].price=Math.round(n);log(`Menu price updated: ${menu[i].name}`);renderMenu()}
+function addStaff(){let name=prompt("Employee full name:");if(!name||!name.trim())return;let role=prompt("Job title / role:");if(!role||!role.trim())return;let id=Math.max(0,...data.staff.map(s=>s.id))+1;data.staff.push({id,name:name.trim(),role:role.trim()});log(`New employee added: ${name.trim()}`);persist();renderStaff();renderStats()}
+document.getElementById("today").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+render();
+</script>
+</body>
+</html>
